@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+        }
+
+        /* === RESET ET BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-container {
+            background: var(--white);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .auth-content {
+            padding: 3rem 2rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .auth-switch a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .auth-message.success {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .auth-message.error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-home a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>🔐 LYMA</h1>
+            <p>Lycée Moderne d'Anyama - Réseau des anciens</p>
+        </div>
+
+        <div class="auth-content">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">
+                    Connexion
+                </button>
+                <button class="auth-tab" onclick="switchTab('register')">
+                    Inscription
+                </button>
+            </div>
+
+            <!-- Formulaire de Connexion -->
+            <div id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Mot de passe</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="button" class="auth-submit-btn" onclick="login()">
+                    Se connecter
+                </button>
+                <div class="auth-switch">
+                    Pas de compte ? <a onclick="switchTab('register')">Créer un compte</a>
+                </div>
+            </div>
+
+            <!-- Formulaire d'Inscription -->
+            <div id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName" class="form-label">Nom complet</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Votre nom et prénom" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">Mot de passe</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Minimum 6 caractères" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPromo" class="form-label">Promotion</label>
+                    <select id="registerPromo" class="form-select" required>
+                        <option value="">Choisir votre promotion</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="avant2015">Avant 2015</option>
+                    </select>
+                </div>
+                <button type="button" class="auth-submit-btn" onclick="register()">
+                    Créer mon compte
+                </button>
+                <div class="auth-switch">
+                    Déjà un compte ? <a onclick="switchTab('login')">Se connecter</a>
+                </div>
+            </div>
+
+            <div id="authMessage"></div>
+
+            <div class="back-home">
+                <a href="index.html">← Retour à l'accueil</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charger Supabase en premier -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configuration Supabase - TES CLÉS
+        const SUPABASE_URL = 'https://vwfcjnaqtqerrjhwgaob.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3ZmNqbmFxdHFlcnJqaHdnYW9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE0MTc5MTQsImV4cCI6MjA3Njk5MzkxNH0.idLvBxIKNw5yWq6aNHDYkdSyS1JA5v19KsTgYxjmZGA';
+
+        // Attendre que Supabase soit chargé
+        let supabase;
+
+        function initializeSupabase() {
+            if (window.supabase) {
+                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                console.log('Supabase initialisé avec succès!');
+                checkAuth();
+            } else {
+                console.error('Supabase non chargé');
+            }
+        }
+
+        // Initialiser quand la page est prête
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeSupabase);
+        } else {
+            initializeSupabase();
+        }
+
+        async function checkAuth() {
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+                if (error) throw error;
+                
+                if (session) {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Erreur vérification auth:', error);
+            }
+        }
+
+        function switchTab(tabName) {
+            // Mettre à jour les tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.textContent.includes(tabName === 'login' ? 'Connexion' : 'Inscription'));
+            });
+
+            // Mettre à jour les forms
+            document.getElementById('loginForm').classList.toggle('active', tabName === 'login');
+            document.getElementById('registerForm').classList.toggle('active', tabName === 'register');
+
+            // Vider les messages
+            clearMessage();
+        }
+
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showMessage('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            showMessage('Connexion en cours...', 'success');
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                showMessage('Connexion réussie ! Redirection...', 'success');
+                
+                // Rediriger vers la page d'accueil
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        }
+
+        async function register() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const promo = document.getElementById('registerPromo').value;
+
+            if (!name || !email || !password || !promo) {
+                showMessage('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('Le mot de passe doit faire au moins 6 caractères', 'error');
+                return;
+            }
+
+            showMessage('Création du compte en cours...', 'success');
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: name,
+                            promo: promo
+                        }
+                    }
+                });
+
+                if (error) throw error;
+
+                showMessage('Compte créé avec succès ! Vérifiez votre email pour confirmer.', 'success');
+                
+                // Rediriger vers la connexion après 3 secondes
+                setTimeout(() => {
+                    switchTab('login');
+                }, 3000);
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('authMessage');
+            messageDiv.innerHTML = `<div class="auth-message ${type}">${message}</div>`;
+        }
+
+        function clearMessage() {
+            document.getElementById('authMessage').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

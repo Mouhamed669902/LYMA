@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        /* === RESET ET BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === HEADER REDESIGNÉ === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Navigation améliorée */
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Boutons auth améliorés */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO BIBLIOTHÈQUE AMÉLIORÉ === */
+        .library-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .library-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .library-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .library-hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF, #B3E0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .library-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        /* === BARRE DE RECHERCHE === */
+        .search-section {
+            background: var(--white);
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 25px;
+            background: var(--white);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+        }
+
+        /* === CONTENU PRINCIPAL === */
+        .library-content {
+            padding: 4rem 0;
+            background: var(--light-blue);
+            min-height: 60vh;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .content-header h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .upload-btn {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* === GRILLE DE DOCUMENTS === */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .document-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-blue);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .document-card.premium::before {
+            content: '⭐ PREMIUM';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 0.3rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .doc-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .doc-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .doc-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .doc-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: space-between;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-download {
+            background: var(--primary-blue);
+            color: var(--white);
+            flex: 1;
+        }
+
+        .btn-download:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-preview {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-preview:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* === PAGINATION === */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--light-blue);
+            background: var(--white);
+            color: var(--text-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .page-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        .page-btn:hover:not(.active) {
+            border-color: var(--secondary-blue);
+            color: var(--secondary-blue);
+        }
+
+        /* === STATISTIQUES === */
+        .library-stats {
+            background: var(--white);
+            padding: 3rem 0;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .library-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .library-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-buttons {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Redesigné -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="bibliotheque.html" class="active">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html">Anecdotes</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="forum.html">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Connexion</button>
+                <button class="btn btn-register">Inscription</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Bibliothèque Amélioré -->
+    <section class="library-hero">
+        <div class="container">
+            <div class="library-hero-content">
+                <h1>📚 Bibliothèque LYMA</h1>
+                <p>Accédez à toutes les ressources pédagogiques, cours, TD et annales du Lycée Moderne d'Anyama</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de Recherche -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Rechercher un document, un cours, un sujet...">
+                    <button class="search-btn">🔍 Rechercher</button>
+                </div>
+                <div class="search-filters">
+                    <select class="filter-select">
+                        <option value="">Toutes les matières</option>
+                        <option value="math">Mathématiques</option>
+                        <option value="physique">Physique-Chimie</option>
+                        <option value="svt">SVT</option>
+                        <option value="histoire">Histoire-Géo</option>
+                        <option value="francais">Français</option>
+                        <option value="anglais">Anglais</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les niveaux</option>
+                        <option value="seconde">Seconde</option>
+                        <option value="premiere">Première</option>
+                        <option value="terminale">Terminale</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les types</option>
+                        <option value="cours">Cours</option>
+                        <option value="td">TD/Exercices</option>
+                        <option value="annale">Annales</option>
+                        <option value="corrige">Corrigés</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <section class="library-content">
+        <div class="container">
+            <div class="content-header">
+                <h2>📚 Documents récents</h2>
+                <button class="upload-btn">
+                    <span>+</span> Ajouter un document
+                </button>
+            </div>
+
+            <!-- Grille de Documents -->
+            <div class="documents-grid" id="documentsGrid">
+                <!-- Les documents seront générés par JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">Suivant →</button>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="library-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDocs">0</span>
+                        <span class="stat-label">Documents disponibles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDownloads">0</span>
+                        <span class="stat-label">Téléchargements</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activeUsers">0</span>
+                        <span class="stat-label">Utilisateurs actifs</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="newThisWeek">0</span>
+                        <span class="stat-label">Nouveaux cette semaine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 contact@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des documents
+        const documentsData = [
+            {
+                id: 1,
+                title: "Cours complet de Mathématiques - Terminale C",
+                description: "Cours détaillé avec exercices d'application et corrigés pour la terminale C",
+                subject: "Mathématiques",
+                level: "Terminale",
+                type: "cours",
+                author: "M. Koné",
+                downloads: 245,
+                date: "15 Nov 2024",
+                premium: false,
+                icon: "📊"
+            },
+            {
+                id: 2,
+                title: "Annales BAC Physique-Chimie 2020-2023",
+                description: "Collection complète des sujets de BAC avec corrigés détaillés",
+                subject: "Physique-Chimie",
+                level: "Terminale",
+                type: "annale",
+                author: "Mme Traoré",
+                downloads: 189,
+                date: "12 Nov 2024",
+                premium: true,
+                icon: "🧪"
+            },
+            {
+                id: 3,
+                title: "TD de SVT - Génétique et Évolution",
+                description: "Travaux dirigés avec exercices progressifs et QCM",
+                subject: "SVT",
+                level: "Première",
+                type: "td",
+                author: "M. Diarra",
+                downloads: 134,
+                date: "10 Nov 2024",
+                premium: false,
+                icon: "🧬"
+            },
+            {
+                id: 4,
+                title: "Fiches de révision Histoire-Géo",
+                description: "Fiches synthétiques pour réviser tout le programme de terminale",
+                subject: "Histoire-Géo",
+                level: "Terminale",
+                type: "cours",
+                author: "M. Bamba",
+                downloads: 178,
+                date: "8 Nov 2024",
+                premium: false,
+                icon: "🌍"
+            },
+            {
+                id: 5,
+                title: "Grammaire Française Avancée",
+                description: "Cours approfondi de grammaire avec exercices pratiques",
+                subject: "Français",
+                level: "Tous niveaux",
+                type: "cours",
+                author: "Mme Koffi",
+                downloads: 156,
+                date: "5 Nov 2024",
+                premium: true,
+                icon: "📝"
+            },
+            {
+                id: 6,
+                title: "English Conversation Guide",
+                description: "Guide pratique pour améliorer son expression orale en anglais",
+                subject: "Anglais",
+                level: "Tous niveaux",
+                type: "cours",
+                author: "Mr. Johnson",
+                downloads: 167,
+                date: "3 Nov 2024",
+                premium: false,
+                icon: "🇬🇧"
+            }
+        ];
+
+        // Fonction pour générer les cartes de documents
+        function generateDocumentCards() {
+            const grid = document.getElementById('documentsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = documentsData.map(doc => `
+                <div class="document-card ${doc.premium ? 'premium' : ''}">
+                    <div class="doc-icon">${doc.icon}</div>
+                    <h3 class="doc-title">${doc.title}</h3>
+                    <div class="doc-meta">
+                        <span>${doc.subject} • ${doc.level}</span>
+                        <span>${doc.downloads} 📥</span>
+                    </div>
+                    <p class="doc-description">${doc.description}</p>
+                    <div class="doc-actions">
+                        <button class="action-btn btn-download" onclick="downloadDocument(${doc.id})">
+                            ⬇️ Télécharger
+                        </button>
+                        <button class="action-btn btn-preview" onclick="previewDocument(${doc.id})">
+                            👁️ Aperçu
+                        </button>
+                    </div>
+                    <div class="doc-meta">
+                        <span>Par ${doc.author}</span>
+                        <span>${doc.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Fonctions pour les actions
+        function downloadDocument(id) {
+            const doc = documentsData.find(d => d.id === id);
+            if (doc) {
+                alert(`Téléchargement de "${doc.title}"`);
+                // Ici, tu intégreras la logique de téléchargement réelle
+            }
+        }
+
+        function previewDocument(id) {
+            const doc = documentsData.find(d => d.id === id);
+            if (doc) {
+                alert(`Aperçu de "${doc.title}"`);
+                // Ici, tu intégreras la logique de prévisualisation
+            }
+        }
+
+        // Animation des statistiques
+        function animateStats() {
+            const stats = [
+                { element: document.getElementById('totalDocs'), target: 1560 },
+                { element: document.getElementById('totalDownloads'), target: 12450 },
+                { element: document.getElementById('activeUsers'), target: 890 },
+                { element: document.getElementById('newThisWeek'), target: 23 }
+            ];
+
+            stats.forEach(stat => {
+                if (stat.element) {
+                    animateCounter(stat.element, stat.target);
+                }
+            });
+        }
+
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            generateDocumentCards();
+            setTimeout(animateStats, 500);
+            window.addEventListener('scroll', handleHeaderScroll);
+            
+            // Recherche en temps réel
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    // Ici, tu pourras ajouter la logique de filtrage en temps réel
+                    console.log('Recherche:', searchTerm);
+                });
+            }
+
+            console.log('📚 Bibliothèque LYMA chargée avec succès !');
+        });
+    </script>
+</body>
+</html>

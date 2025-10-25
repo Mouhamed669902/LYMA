@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYMA - Lycée Moderne d'Anyama</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+        }
+
+        /* === RESET ET BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === HEADER REDESIGNÉ === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Navigation améliorée */
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Boutons auth améliorés */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO SECTION REDESIGNÉE === */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h2 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF, #B3E0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.5);
+            background: #fbbf24;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: var(--white);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* === STATISTIQUES AMÉLIORÉES === */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--secondary-blue));
+        }
+
+        .stat:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .stat .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat .label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* === FEATURES SECTION === */
+        .features {
+            padding: 100px 0;
+            background: var(--light-blue);
+        }
+
+        .features h3 {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            animation: fadeInUp 1s ease;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .feature-card h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .btn-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-link:hover {
+            gap: 1rem;
+            color: var(--secondary-blue);
+        }
+
+        /* === CONTENU RÉCENT === */
+        .recent-content {
+            padding: 80px 0;
+        }
+
+        .recent-content h3 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            animation: fadeInUp 1s ease;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .content-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-blue);
+            animation: fadeInUp 1s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .content-type {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .content-type.document {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .content-type.anecdote {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .content-type.event {
+            background: #E0E7FF;
+            color: var(--secondary-blue);
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Styles du profil utilisateur */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-menu:hover {
+            background: var(--light-blue);
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow-hover);
+            padding: 1rem 0;
+            min-width: 180px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .profile-menu:hover .profile-dropdown {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .profile-dropdown a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .profile-dropdown a:hover {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 250px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stat .number {
+                font-size: 2.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-profile {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Redesigné -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="bibliotheque.html">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html">Anecdotes</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="forum.html">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Section d'authentification -->
+            <div class="auth-buttons">
+                <a href="auth.html" class="btn btn-login">Connexion</a>
+                <a href="auth.html" class="btn btn-register">Inscription</a>
+            </div>
+
+            <!-- Section profil utilisateur -->
+            <div id="userProfile" class="user-profile" style="display: none;">
+                <div class="profile-menu">
+                    <div id="userAvatar" class="profile-avatar"></div>
+                    <span id="userName" class="profile-name"></span>
+                    <div class="profile-dropdown">
+                        <a href="#" onclick="showProfile()">👤 Mon profil</a>
+                        <a href="#" onclick="logout()">🚪 Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Redesignée -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Réseau LYMA<br>Lycée Moderne d'Anyama</h2>
+                <p>Rejoignez la communauté des anciens élèves. Partagez vos souvenirs, restez connectés et revivez l'esprit LYMA.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="exploreCommunity()">Explorer la communauté</button>
+                    <a href="auth.html" class="btn btn-secondary">Créer mon compte</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="number" id="studentCount">0</span>
+                    <span class="label">Membres actifs</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="docCount">0</span>
+                    <span class="label">Ressources partagées</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="storyCount">0</span>
+                    <span class="label">Souvenirs publiés</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="eventCount">0</span>
+                    <span class="label">Événements à venir</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h3>Explorez le réseau LYMA</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">📚</div>
+                    <h4>Bibliothèque LYMA</h4>
+                    <p>Accédez à tous les cours, TD et ressources pédagogiques du lycée</p>
+                    <a href="bibliotheque.html" class="btn-link">Accéder →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">😂</div>
+                    <h4>Anecdotes</h4>
+                    <p>Découvrez les histoires marrantes et souvenirs inoubliables</p>
+                    <a href="anecdotes.html" class="btn-link">Découvrir →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h4>Événements</h4>
+                    <p>Participez aux retrouvailles et activités de la communauté</p>
+                    <a href="evenements.html" class="btn-link">Voir →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h4>Forum Carrière</h4>
+                    <p>Connectez-vous avec les anciens et découvrez des opportunités</p>
+                    <a href="forum.html" class="btn-link">Explorer →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Content -->
+    <section class="recent-content">
+        <div class="container">
+            <h3>Contenu récent</h3>
+            <div class="content-grid" id="recentContent">
+                <!-- Le contenu sera généré par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 contact@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Charger Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configuration Supabase
+        const SUPABASE_URL = 'https://vwfcjnaqtqerrjhwgaob.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3ZmNqbmFxdHFlcnJqaHdnYW9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE0MTc5MTQsImV4cCI6MjA3Njk5MzkxNH0.idLvBxIKNw5yWq6aNHDYkdSyS1JA5v19KsTgYxjmZGA';
+
+        let supabase;
+
+        // Initialiser Supabase
+        function initializeSupabase() {
+            if (window.supabase) {
+                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                console.log('Supabase initialisé avec succès!');
+                checkAuth();
+            } else {
+                console.error('Supabase non chargé');
+                setTimeout(initializeSupabase, 100);
+            }
+        }
+
+        // Vérifier l'authentification
+        async function checkAuth() {
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+                if (error) throw error;
+                
+                if (session) {
+                    // Utilisateur connecté
+                    document.querySelector('.auth-buttons').style.display = 'none';
+                    document.getElementById('userProfile').style.display = 'flex';
+                    
+                    const userData = session.user.user_metadata;
+                    document.getElementById('userName').textContent = userData.full_name || 'Utilisateur';
+                    
+                    const avatar = document.getElementById('userAvatar');
+                    const initials = (userData.full_name || 'U').split(' ').map(n => n[0]).join('').toUpperCase();
+                    avatar.textContent = initials;
+                } else {
+                    // Utilisateur non connecté
+                    document.querySelector('.auth-buttons').style.display = 'flex';
+                    document.getElementById('userProfile').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Erreur vérification auth:', error);
+            }
+        }
+
+        // Déconnexion
+        async function logout() {
+            try {
+                const { error } = await supabase.auth.signOut();
+                if (error) throw error;
+                window.location.reload();
+            } catch (error) {
+                console.error('Erreur déconnexion:', error);
+                alert('Erreur lors de la déconnexion');
+            }
+        }
+
+        // Afficher le profil
+        async function showProfile() {
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+                if (error) throw error;
+                
+                if (session) {
+                    const userData = session.user.user_metadata;
+                    alert(`Profil de ${userData.full_name}\nPromotion: ${userData.promo}\nEmail: ${session.user.email}`);
+                }
+            } catch (error) {
+                console.error('Erreur profil:', error);
+            }
+        }
+
+        // Explorer la communauté
+        function exploreCommunity() {
+            const { data: { session } } = supabase.auth.getSession();
+            if (session) {
+                window.location.href = 'forum.html';
+            } else {
+                window.location.href = 'auth.html';
+            }
+        }
+
+        // Données du contenu récent
+        const recentContentData = [
+            { type: 'document', title: 'Cours de Mathématiques Terminale C', author: 'M. Koné', date: '15 Nov 2024' },
+            { type: 'anecdote', title: 'Le jour où le proviseur a dansé en cours', author: 'Promo 2020', date: '12 Nov 2024' },
+            { type: 'event', title: 'Retrouvailles des anciens - Édition 2024', author: 'Comité LYMA', date: '10 Nov 2024' },
+            { type: 'document', title: 'Fiches de Physique-Chimie 1ère D', author: 'Mme Traoré', date: '8 Nov 2024' }
+        ];
+
+        // Animation des compteurs
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Génération du contenu récent
+        function generateRecentContent() {
+            const recentContent = document.getElementById('recentContent');
+            if (recentContent) {
+                recentContent.innerHTML = recentContentData.map(item => `
+                    <div class="content-card">
+                        <h4>${item.title}</h4>
+                        <p><strong>Par:</strong> ${item.author}</p>
+                        <p><strong>Date:</strong> ${item.date}</p>
+                        <span class="content-type ${item.type}">${item.type}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser Supabase
+            initializeSupabase();
+
+            // Animation des statistiques
+            const studentCount = document.getElementById('studentCount');
+            const docCount = document.getElementById('docCount');
+            const storyCount = document.getElementById('storyCount');
+            const eventCount = document.getElementById('eventCount');
+            
+            setTimeout(() => {
+                if (studentCount) animateCounter(studentCount, 1250);
+                if (docCount) animateCounter(docCount, 350);
+                if (storyCount) animateCounter(storyCount, 180);
+                if (eventCount) animateCounter(eventCount, 45);
+            }, 800);
+
+            // Génération du contenu récent
+            generateRecentContent();
+
+            // Header scroll effect
+            window.addEventListener('scroll', handleHeaderScroll);
+
+            console.log('🚀 Site LYMA chargé avec succès !');
+        });
+    </script>
+</body>
+</html>

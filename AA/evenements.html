@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        /* === RESET ET BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === HEADER REDESIGNÉ === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Navigation améliorée */
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Boutons auth améliorés */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO ÉVÉNEMENTS AMÉLIORÉ === */
+        .events-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .events-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .events-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .events-hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF, #B3E0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .events-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        /* === BARRE DE RECHERCHE === */
+        .search-section {
+            background: var(--white);
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 25px;
+            background: var(--white);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+        }
+
+        /* === CONTENU PRINCIPAL === */
+        .events-content {
+            padding: 4rem 0;
+            background: var(--light-blue);
+            min-height: 60vh;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .content-header h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .create-btn {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* === ONGLETS === */
+        .events-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light-blue);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--secondary-blue);
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent-gold);
+            color: var(--text-color);
+            border-radius: 10px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* === GRILLE D'ÉVÉNEMENTS === */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .event-card.featured::before {
+            content: '⭐ ÉVÉNEMENT PHARE';
+            position: absolute;
+            top: 15px;
+            left: -25px;
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 0.3rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: rotate(-45deg);
+            z-index: 2;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .event-day {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1;
+        }
+
+        .event-month {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            text-transform: uppercase;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .event-type.reunion {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .event-type.sport {
+            background: #E0F2FE;
+            color: #0369A1;
+        }
+
+        .event-type.culture {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .event-type.education {
+            background: #E0E7FF;
+            color: var(--secondary-blue);
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .event-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-stats {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            border-top: 1px solid var(--light-blue);
+            padding-top: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-rsvp {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-rsvp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-rsvp.registered {
+            background: var(--success);
+        }
+
+        .btn-details {
+            padding: 0.8rem 1rem;
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* === STATISTIQUES === */
+        .events-stats {
+            background: var(--white);
+            padding: 3rem 0;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .events-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .events-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .events-tabs {
+                flex-direction: column;
+            }
+            
+            .event-actions {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-buttons {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Redesigné -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="bibliotheque.html">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html">Anecdotes</a></li>
+                    <li><a href="evenements.html" class="active">Événements</a></li>
+                    <li><a href="forum.html">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Connexion</button>
+                <button class="btn btn-register">Inscription</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Événements Amélioré -->
+    <section class="events-hero">
+        <div class="container">
+            <div class="events-hero-content">
+                <h1>📅 Événements LYMA</h1>
+                <p>Découvrez et participez aux événements de la communauté des anciens élèves</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de Recherche -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Rechercher un événement, une date, un lieu...">
+                    <button class="search-btn">🔍 Rechercher</button>
+                </div>
+                <div class="search-filters">
+                    <select class="filter-select">
+                        <option value="">Tous les types</option>
+                        <option value="reunion">Retrouvailles</option>
+                        <option value="sport">Sport</option>
+                        <option value="culture">Culture</option>
+                        <option value="education">Éducation</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Toutes les dates</option>
+                        <option value="today">Aujourd'hui</option>
+                        <option value="week">Cette semaine</option>
+                        <option value="month">Ce mois</option>
+                        <option value="future">À venir</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les lieux</option>
+                        <option value="lycee">Lycée</option>
+                        <option value="abidjan">Abidjan</option>
+                        <option value="anyama">Anyama</option>
+                        <option value="online">En ligne</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <section class="events-content">
+        <div class="container">
+            <div class="content-header">
+                <h2>📅 Événements à venir</h2>
+                <button class="create-btn" onclick="openCreateModal()">
+                    <span>+</span> Créer un événement
+                </button>
+            </div>
+
+            <!-- Onglets -->
+            <div class="events-tabs">
+                <button class="tab active" onclick="switchTab('upcoming')">
+                    À venir
+                    <span class="tab-badge" id="upcomingCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('ongoing')">
+                    En cours
+                    <span class="tab-badge" id="ongoingCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('past')">
+                    Passés
+                    <span class="tab-badge" id="pastCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('my-events')">
+                    Mes événements
+                    <span class="tab-badge" id="myEventsCount">0</span>
+                </button>
+            </div>
+
+            <!-- Grille d'Événements -->
+            <div class="events-grid" id="eventsGrid">
+                <!-- Les événements seront générés par JavaScript -->
+            </div>
+
+            <!-- Statistiques -->
+            <div class="events-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalEvents">0</span>
+                        <span class="stat-label">Événements organisés</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalParticipants">0</span>
+                        <span class="stat-label">Participants totaux</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="upcomingEvents">0</span>
+                        <span class="stat-label">Événements à venir</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="communities">0</span>
+                        <span class="stat-label">Communautés actives</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 contact@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des événements
+        const eventsData = [
+            {
+                id: 1,
+                title: "Grande Réunion des Anciens - Promo 2020",
+                description: "Retrouvailles exceptionnelle pour les anciens de la promo 2020. Au programme : souvenirs, networking et buffet.",
+                type: "reunion",
+                date: "2024-12-15",
+                time: "18:00",
+                location: "Hôtel Ivoire, Abidjan",
+                participants: 45,
+                maxParticipants: 100,
+                registered: true,
+                featured: true,
+                icon: "🎓"
+            },
+            {
+                id: 2,
+                title: "Tournoi de Football LYMA 2024",
+                description: "Compétition amicale entre les différentes promotions. Inscriptions par équipe de 7 joueurs.",
+                type: "sport",
+                date: "2024-12-20",
+                time: "14:00",
+                location: "Stade Municipal d'Anyama",
+                participants: 28,
+                maxParticipants: 56,
+                registered: false,
+                featured: true,
+                icon: "⚽"
+            },
+            {
+                id: 3,
+                title: "Atelier Orientation Professionnelle",
+                description: "Session de mentoring avec des anciens maintenant en activité pour guider les terminales.",
+                type: "education",
+                date: "2024-12-10",
+                time: "10:00",
+                location: "Salle Polyvalente du Lycée",
+                participants: 32,
+                maxParticipants: 50,
+                registered: true,
+                featured: false,
+                icon: "💼"
+            },
+            {
+                id: 4,
+                title: "Soirée Culturelle & Danse Traditionnelle",
+                description: "Découverte et partage des cultures ivoiriennes à travers la danse et la musique.",
+                type: "culture",
+                date: "2024-12-18",
+                time: "20:00",
+                location: "Espace Culturel d'Anyama",
+                participants: 67,
+                maxParticipants: 120,
+                registered: false,
+                featured: false,
+                icon: "🎭"
+            },
+            {
+                id: 5,
+                title: "Webinaire : Intelligence Artificielle",
+                description: "Conférence en ligne sur les opportunités de l'IA avec des experts du domaine.",
+                type: "education",
+                date: "2024-12-08",
+                time: "19:00",
+                location: "En ligne",
+                participants: 89,
+                maxParticipants: 200,
+                registered: true,
+                featured: false,
+                icon: "🤖"
+            },
+            {
+                id: 6,
+                title: "Journée de Bénévolat Communautaire",
+                description: "Action solidaire : nettoyage du quartier et soutien scolaire aux plus jeunes.",
+                type: "reunion",
+                date: "2024-12-22",
+                time: "08:00",
+                location: "Quartier Lycée Moderne",
+                participants: 23,
+                maxParticipants: 40,
+                registered: false,
+                featured: false,
+                icon: "🤝"
+            }
+        ];
+
+        // Fonction pour formater la date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+
+        function getDayAndMonth(dateString) {
+            const date = new Date(dateString);
+            return {
+                day: date.getDate(),
+                month: date.toLocaleDateString('fr-FR', { month: 'short' })
+            };
+        }
+
+        // Fonction pour générer les cartes d'événements
+        function generateEventCards(events = eventsData) {
+            const grid = document.getElementById('eventsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = events.map(event => {
+                const dateInfo = getDayAndMonth(event.date);
+                
+                return `
+                <div class="event-card ${event.featured ? 'featured' : ''}">
+                    <div class="event-image">
+                        ${event.icon}
+                        <div class="event-date">
+                            <span class="event-day">${dateInfo.day}</span>
+                            <span class="event-month">${dateInfo.month}</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <span class="event-type ${event.type}">${event.type}</span>
+                        <h3 class="event-title">${event.title}</h3>
+                        <p class="event-description">${event.description}</p>
+                        <div class="

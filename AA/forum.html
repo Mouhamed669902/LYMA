@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Carrière - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU (identique accueil) === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        /* === RESET ET BASE (identique accueil) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS (identiques accueil) === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* === HEADER (identique accueil) === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO FORUM AMÉLIORÉ === */
+        .forum-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 160px 0 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .forum-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .forum-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .forum-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF, #B3E0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .forum-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.5);
+            background: #fbbf24;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: var(--white);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* === STATISTIQUES FORUM (style accueil) === */
+        .forum-stats-hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--secondary-blue));
+        }
+
+        .stat:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .stat .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat .label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* === BARRE DE RECHERCHE AMÉLIORÉE === */
+        .search-section {
+            background: var(--white);
+            padding: 3rem 0;
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1.2rem 1.8rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 25px;
+            background: var(--white);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+        }
+
+        /* === CONTENU PRINCIPAL AMÉLIORÉ === */
+        .forum-content {
+            padding: 5rem 0;
+            background: var(--light-blue);
+            min-height: 60vh;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .content-header h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .post-btn {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            background: #fbbf24;
+        }
+
+        /* === ONGLETS AMÉLIORÉS === */
+        .forum-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-color);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent-gold);
+            color: var(--text-color);
+            border-radius: 10px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* === GRILLE DE PROFILS AMÉLIORÉE === */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--success);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .profile-card.available::before {
+            content: '💼 DISPONIBLE';
+            position: absolute;
+            top: 15px;
+            right: -25px;
+            background: var(--success);
+            color: var(--white);
+            padding: 0.3rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+            z-index: 2;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        .profile-info h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-title {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-company {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-promo {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .profile-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 1rem;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .profile-offers {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            border-radius: 15px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .offer-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .btn-contact {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-mentor {
+            padding: 1rem 1.2rem;
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-mentor:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* === SECTION LIENS RAPIDES (comme accueil) === */
+        .quick-links {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .quick-links h3 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            animation: fadeInUp 1s ease;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .link-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+            border: 1px solid var(--light-blue);
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .link-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .link-card h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+        }
+
+        .link-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .btn-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 25px;
+        }
+
+        .btn-link:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            gap: 1rem;
+            transform: translateY(-2px);
+        }
+
+        /* === FOOTER (identique accueil) === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .forum-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .forum-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 250px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .forum-tabs {
+                flex-direction: column;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-actions {
+                flex-direction: column;
+            }
+            
+            .forum-stats-hero {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stat .number {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .forum-stats-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="bibliotheque.html">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html">Anecdotes</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="forum.html" class="active">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Connexion</button>
+                <button class="btn btn-register">Inscription</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Forum Amélioré -->
+    <section class="forum-hero">
+        <div class="container">
+            <div class="forum-hero-content">
+                <h1>💼 Forum Carrière LYMA</h1>
+                <p>Connectez-vous avec les anciens élèves et découvrez des opportunités de stage, d'emploi et de mentorat</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Publier mon profil</button>
+                    <button class="btn btn-secondary">Explorer les opportunités</button>
+                </div>
+            </div>
+            <div class="forum-stats-hero">
+                <div class="stat">
+                    <span class="number" id="totalAlumni">0</span>
+                    <span class="label">Anciens actifs</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="totalJobs">0</span>
+                    <span class="label">Offres publiées</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="successStories">0</span>
+                    <span class="label">Success stories</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="activeMentors">0</span>
+                    <span class="label">Mentors actifs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de Recherche Améliorée -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Rechercher un métier, une entreprise, des compétences...">
+                    <button class="search-btn">🔍 Rechercher</button>
+                </div>
+                <div class="search-filters">
+                    <select class="filter-select">
+                        <option value="">Tous les secteurs</option>
+                        <option value="tech">Technologie</option>
+                        <option value="sante">Santé</option>
+                        <option value="finance">Finance</option>
+                        <option value="education">Éducation</option>
+                        <option value="commerce">Commerce</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les types</option>
+                        <option value="stage">Stage</option>
+                        <option value="emploi">Emploi</option>
+                        <option value="mentorat">Mentorat</option>
+                        <option value="conseil">Conseil</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Toutes les promotions</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal Amélioré -->
+    <section class="forum-content">
+        <div class="container">
+            <div class="content-header">
+                <h2>💼 Anciens Élèves Actifs</h2>
+                <button class="post-btn" onclick="openPostModal()">
+                    <span>+</span> Proposer une offre
+                </button>
+            </div>
+
+            <!-- Onglets Améliorés -->
+            <div class="forum-tabs">
+                <button class="tab active" onclick="switchTab('profiles')">
+                    Profils
+                    <span class="tab-badge" id="profilesCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('jobs')">
+                    Offres d'emploi
+                    <span class="tab-badge" id="jobsCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('internships')">
+                    Stages
+                    <span class="tab-badge" id="internshipsCount">0</span>
+                </button>
+                <button class="tab" onclick="switchTab('mentors')">
+                    Mentors
+                    <span class="tab-badge" id="mentorsCount">0</span>
+                </button>
+            </div>
+
+            <!-- Grille de Profils Améliorée -->
+            <div class="profiles-grid" id="profilesGrid">
+                <!-- Les profils seront générés par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Liens Rapides (nouvelle section) -->
+    <section class="quick-links">
+        <div class="container">
+            <h3>Explorez le réseau LYMA</h3>
+            <div class="links-grid">
+                <div class="link-card">
+                    <div class="icon">📚</div>
+                    <h4>Bibliothèque LYMA</h4>
+                    <p>Accédez à tous les cours, TD et ressources pédagogiques du lycée</p>
+                    <a href="bibliotheque.html" class="btn-link">Accéder →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">😂</div>
+                    <h4>Anecdotes</h4>
+                    <p>Découvrez les histoires marrantes et souvenirs inoubliables</p>
+                    <a href="anecdotes.html" class="btn-link">Découvrir →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">📅</div>
+                    <h4>Événements</h4>
+                    <p>Participez aux retrouvailles et activités de la communauté</p>
+                    <a href="evenements.html" class="btn-link">Voir →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">📸</div>
+                    <h4>Galerie Photos</h4>
+                    <p>Revivez les moments forts à travers nos archives photos</p>
+                    <a href="galerie.html" class="btn-link">Explorer →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Carrière</h4>
+                    <p>📧 carriere@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des profils d'anciens élèves
+        const alumniProfiles = [
+            {
+                id: 1,
+                name: "Marie K.",
+                title: "Ingénieure Logiciel",
+                company: "Google Abidjan",
+                promo: "2018",
+                skills: ["JavaScript", "React", "Node.js", "Python"],
+                offers: ["Stage Développement", "Mentorat Tech"],
+                available: true,
+                avatar: "MK"
+            },
+            {
+                id: 2,
+                name: "Jean T.",
+                title: "Analyste Financier",
+                company: "Banque Atlantique",
+                promo: "2016",
+                skills: ["Finance", "Excel", "Analyse", "Gestion"],
+                offers: ["Stage Finance", "Conseil Carrière"],
+                available: true,
+                avatar: "JT"
+            },
+            {
+                id: 3,
+                name: "Aminata D.",
+                title: "Médecin Généraliste",
+                company: "CHU de Cocody",
+                promo: "2015",
+                skills: ["Médecine", "Santé", "Recherche", "Urgence"],
+                offers: ["Observation Médicale", "Orientation Santé"],
+                available: false,
+                avatar: "AD"
+            },
+            {
+                id: 4,
+                name: "Mohamed C.",
+                title: "Entrepreneur",
+                company: "Tech Solutions CI",
+                promo: "2019",
+                skills: ["Entrepreneuriat", "Marketing", "Management", "Tech"],
+                offers: ["Stage Marketing", "Mentorat Entrepreneuriat"],
+                available: true,
+                avatar: "MC"
+            },
+            {
+                id: 5,
+                name: "Fatou B.",
+                title: "Professeure de Mathématiques",
+                company: "Lycée Moderne d'Anyama",
+                promo: "2017",
+                skills: ["Pédagogie", "Maths", "Physique", "Orientation"],
+                offers: ["Tutorat", "Conseil Études"],
+                available: true,
+                avatar: "FB"
+            },
+            {
+                id: 6,
+                name: "Koffi N.",
+                title: "Data Scientist",
+                company: "Orange Côte d'Ivoire",
+                promo: "2020",
+                skills: ["Python", "Machine Learning", "SQL", "Data"],
+                offers: ["Stage Data", "Projet Étudiant"],
+                available: true,
+                avatar: "KN"
+            }
+        ];
+
+        // Animation des compteurs
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Fonction pour générer les cartes de profils
+        function generateProfileCards() {
+            const grid = document.getElementById('profilesGrid');
+            if (!grid) return;
+
+            grid.innerHTML = alumniProfiles.map(profile => `
+                <div class="profile-card ${profile.available ? 'available' : ''}">
+                    <div class="profile-header">
+                        <div class="profile-avatar">${profile.avatar}</div>
+                        <div class="profile-info">
+                            <h3>${profile.name}</h3>
+                            <div class="profile-title">${profile.title}</div>
+                            <div class="profile-company">${profile.company}</div>
+                            <span class="profile-promo">Promo ${profile.promo}</span>
+                        </div>
+                    </div>
+                    <div class="profile-skills">
+                        ${profile.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                    <div class="profile-offers">
+                        ${profile.offers.map(offer => `
+                            <div class="offer-item">
+                                <span>✅</span> ${offer}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-contact" onclick="contactAlumni(${profile.id})">
+                            📧 Contacter
+                        </button>
+                        <button class="btn-mentor" onclick="requestMentorship(${profile.id})">
+                            👥 Mentorat
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gestion des onglets
+        function switchTab(tabName) {
+            // Mettre à jour les onglets actifs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Ici tu peux ajouter la logique pour changer le contenu affiché
+            console.log('Changement vers l\'onglet:', tabName);
+        }
+
+        // Gestion des interactions
+        function contactAlumni(profileId) {
+            const profile = alumniProfiles.find(p => p.id === profileId);
+            alert(`Contactez ${profile.name} à l'adresse: ${profile.name.toLowerCase().replace(' ', '.')}@alumni-lyma.org`);
+        }
+
+        function requestMentorship(profileId) {
+            const profile = alumniProfiles.find(p => p.id === profileId);
+            alert(`Demande de mentorat envoyée à ${profile.name}`);
+        }
+
+        function openPostModal() {
+            alert('Modal de publication d\'offre - À implémenter');
+        }
+
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des statistiques
+            const totalAlumni = document.getElementById('totalAlumni');
+            const totalJobs = document.getElementById('totalJobs');
+            const successStories = document.getElementById('successStories');
+            const activeMentors = document.getElementById('activeMentors');
+            
+            setTimeout(() => {
+                if (totalAlumni) animateCounter(totalAlumni, 1250);
+                if (totalJobs) animateCounter(totalJobs, 89);
+                if (successStories) animateCounter(successStories, 234);
+                if (activeMentors) animateCounter(activeMentors, 67);
+            }, 800);
+
+            // Mise à jour des badges
+            document.getElementById('profilesCount').textContent = alumniProfiles.length;
+            document.getElementById('jobsCount').textContent = '12';
+            document.getElementById('internshipsCount').textContent = '23';
+            document.getElementById('mentorsCount').textContent = '15';
+
+            // Génération des profils
+            generateProfileCards();
+
+            // Header scroll effect
+            window.addEventListener('scroll', handleHeaderScroll);
+
+            console.log('🚀 Forum LYMA chargé avec succès !');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU (identique accueil) === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+        }
+
+        /* === RESET ET BASE (identique accueil) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS (identiques accueil) === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* === HEADER (identique accueil) === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO CONTACT AMÉLIORÉ === */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 50%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 160px 0 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF, #B3E0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .contact-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.5);
+            background: #fbbf24;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: var(--white);
+            padding: 1.2rem 2.8rem;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* === STATISTIQUES CONTACT (style accueil) === */
+        .contact-stats-hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--secondary-blue));
+        }
+
+        .stat:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .stat .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff, #E0F7FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat .label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* === CONTENU PRINCIPAL AMÉLIORÉ === */
+        .contact-content {
+            padding: 5rem 0;
+            background: var(--light-blue);
+            min-height: 60vh;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* === INFORMATIONS DE CONTACT AMÉLIORÉES === */
+        .contact-info {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .contact-info h2 {
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.8rem;
+            background: var(--light-blue);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background: var(--white);
+        }
+
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        .method-content h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .method-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .method-link {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .method-link:hover {
+            color: var(--primary-blue);
+            gap: 0.8rem;
+        }
+
+        /* === FORMULAIRE DE CONTACT AMÉLIORÉ === */
+        .contact-form-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--accent-gold), #fbbf24);
+        }
+
+        .contact-form-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.3rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* === ÉQUIPE AMÉLIORÉE === */
+        .team-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .team-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--light-blue);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            background: var(--white);
+        }
+
+        .member-avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .member-contact {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* === FAQ AMÉLIORÉE === */
+        .faq-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--accent-gold), #fbbf24);
+        }
+
+        .faq-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: var(--light-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .faq-item:hover {
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            padding: 1.8rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--dark-blue);
+        }
+
+        .faq-answer {
+            padding: 0 1.8rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.8rem;
+            max-height: 500px;
+        }
+
+        /* === SECTION LIENS RAPIDES (comme accueil) === */
+        .quick-links {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .quick-links h3 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            animation: fadeInUp 1s ease;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .link-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+            border: 1px solid var(--light-blue);
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .link-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .link-card h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+        }
+
+        .link-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .btn-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 25px;
+        }
+
+        .btn-link:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            gap: 1rem;
+            transform: translateY(-2px);
+        }
+
+        /* === FOOTER (identique accueil) === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 250px;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info, .contact-form-section {
+                padding: 2rem;
+            }
+            
+            .contact-stats-hero {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stat .number {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-stats-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="bibliotheque.html">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html">Anecdotes</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="forum.html">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Connexion</button>
+                <button class="btn btn-register">Inscription</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Contact Amélioré -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1>📞 Contact LYMA</h1>
+                <p>Restons connectés ! Contactez-nous pour toute question, suggestion ou collaboration avec la communauté des anciens élèves</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Écrire un message</button>
+                    <button class="btn btn-secondary">Rejoindre l'équipe</button>
+                </div>
+            </div>
+            <div class="contact-stats-hero">
+                <div class="stat">
+                    <span class="number" id="responseTime">0</span>
+                    <span class="label">Heures de réponse moyenne</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="membersHelped">0</span>
+                    <span class="label">Membres aidés</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="satisfactionRate">0</span>
+                    <span class="label">Taux de satisfaction</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="activeSupport">0</span>
+                    <span class="label">Support actif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal Amélioré -->
+    <section class="contact-content">
+        <div class="container">
+            <!-- Grille Contact + Formulaire -->
+            <div class="contact-grid">
+                <!-- Informations de Contact Améliorées -->
+                <div class="contact-info">
+                    <h2>📞 Nous Contacter</h2>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">📧</div>
+                            <div class="method-content">
+                                <h4>Email</h4>
+                                <p>Pour toute question générale concernant la plateforme LYMA</p>
+                                <a href="mailto:contact@lyma-ci.org" class="method-link">contact@lyma-ci.org →</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">📱</div>
+                            <div class="method-content">
+                                <h4>Téléphone</h4>
+                                <p>Du lundi au vendredi, de 8h à 17h</p>
+                                <a href="tel:+2250700000000" class="method-link">+225 07 00 00 00 00 →</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">🏫</div>
+                            <div class="method-content">
+                                <h4>Adresse</h4>
+                                <p>Visitez-nous au lycée pour des rencontres et événements</p>
+                                <p>Lycée Moderne d'Anyama<br>Anyama, Côte d'Ivoire</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">💼</div>
+                            <div class="method-content">
+                                <h4>Carrières</h4>
+                                <p>Pour les offres de stage, emploi et partenariats professionnels</p>
+                                <a href="mailto:carriere@lyma-ci.org" class="method-link">carriere@lyma-ci.org →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Contact Amélioré -->
+                <div class="contact-form-section">
+                    <h2>💬 Envoyer un Message</h2>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nom Complet</label>
+                            <input type="text" id="name" class="form-input" placeholder="Votre nom et prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Adresse Email</label>
+                            <input type="email" id="email" class="form-input" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Sujet</label>
+                            <select id="subject" class="form-select" required>
+                                <option value="">Choisir un sujet</option>
+                                <option value="general">Question générale</option>
+                                <option value="technical">Problème technique</option>
+                                <option value="partnership">Partenariat</option>
+                                <option value="career">Carrière/Stage</option>
+                                <option value="event">Événement</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" class="form-textarea" placeholder="Décrivez votre demande en détail..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            📤 Envoyer le Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Équipe Améliorée -->
+            <div class="team-section">
+                <h2>👥 Notre Équipe</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">MK</div>
+                        <div class="member-name">M. Koné</div>
+                        <div class="member-role">Coordinateur LYMA</div>
+                        <div class="member-contact">contact@lyma-ci.org</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AT</div>
+                        <div class="member-name">Mme Traoré</div>
+                        <div class="member-role">Responsable Événements</div>
+                        <div class="member-contact">evenements@lyma-ci.org</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">KD</div>
+                        <div class="member-name">M. Diarra</div>
+                        <div class="member-role">Responsable Bibliothèque</div>
+                        <div class="member-contact">bibliotheque@lyma-ci.org</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">FB</div>
+                        <div class="member-name">Mme Bamba</div>
+                        <div class="member-role">Responsable Carrière</div>
+                        <div class="member-contact">carriere@lyma-ci.org</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Améliorée -->
+            <div class="faq-section">
+                <h2>❓ Questions Fréquentes</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Comment rejoindre le réseau LYMA ?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Pour rejoindre le réseau LYMA, il suffit de créer un compte sur notre plateforme en utilisant votre adresse email. Les anciens élèves seront vérifiés pour maintenir l'authenticité de notre communauté. Une fois vérifié, vous aurez accès à toutes les fonctionnalités.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Puis-je partager des ressources pédagogiques ?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolument ! Nous encourageons le partage de ressources. Connectez-vous et allez dans la section "Bibliothèque" pour uploader vos cours, TD ou annales. Toutes les ressources sont modérées pour assurer leur qualité et pertinence.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Comment proposer une offre de stage ?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Les anciens élèves peuvent proposer des offres de stage dans la section "Forum Carrière". Vous devez être connecté et avoir un compte vérifié. Les offres sont examinées par notre équipe avant publication.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Le site est-il accessible sur mobile ?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oui ! LYMA est entièrement responsive et optimisé pour tous les appareils : smartphones, tablettes et ordinateurs. L'expérience utilisateur est fluide quel que soit votre appareil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Liens Rapides (nouvelle section) -->
+            <section class="quick-links">
+                <div class="container">
+                    <h3>Explorez le réseau LYMA</h3>
+                    <div class="links-grid">
+                        <div class="link-card">
+                            <div class="icon">📚</div>
+                            <h4>Bibliothèque LYMA</h4>
+                            <p>Accédez à tous les cours, TD et ressources pédagogiques du lycée</p>
+                            <a href="bibliotheque.html" class="btn-link">Accéder →</a>
+                        </div>
+                        <div class="link-card">
+                            <div class="icon">😂</div>
+                            <h4>Anecdotes</h4>
+                            <p>Découvrez les histoires marrantes et souvenirs inoubliables</p>
+                            <a href="anecdotes.html" class="btn-link">Découvrir →</a>
+                        </div>
+                        <div class="link-card">
+                            <div class="icon">📅</div>
+                            <h4>Événements</h4>
+                            <p>Participez aux retrouvailles et activités de la communauté</p>
+                            <a href="evenements.html" class="btn-link">Voir →</a>
+                        </div>
+                        <div class="link-card">
+                            <div class="icon">💼</div>
+                            <h4>Forum Carrière</h4>
+                            <p>Connectez-vous avec les anciens et découvrez des opportunités</p>
+                            <a href="forum.html" class="btn-link">Explorer →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 contact@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation des compteurs
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Simulation d'envoi
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            
+            // Réinitialiser le formulaire
+            this.reset();
+        });
+
+        // Gestion de la FAQ
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+            
+            const icon = element.querySelector('span');
+            icon.textContent = faqItem.classList.contains('active') ? '−' : '+';
+        }
+
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des statistiques
+            const responseTime = document.getElementById('responseTime');
+            const membersHelped = document.getElementById('membersHelped');
+            const satisfactionRate = document.getElementById('satisfactionRate');
+            const activeSupport = document.getElementById('activeSupport');
+            
+            setTimeout(() => {
+                if (responseTime) animateCounter(responseTime, 24);
+                if (membersHelped) animateCounter(membersHelped, 1250);
+                if (satisfactionRate) animateCounter(satisfactionRate, 98);
+                if (activeSupport) animateCounter(activeSupport, 7);
+            }, 800);
+
+            // Header scroll effect
+            window.addEventListener('scroll', handleHeaderScroll);
+
+            console.log('📞 Contact LYMA chargé avec succès !');
+        });
+    </script>
+</body>
+</html>

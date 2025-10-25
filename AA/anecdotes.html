@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anecdotes - LYMA</title>
+    <style>
+        /* === VARIABLES COULEURS BLEU === */
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --accent-gold: #F59E0B;
+            --light-blue: #EFF6FF;
+            --dark-blue: #1E40AF;
+            --text-color: #1F2937;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+            --shadow-hover: 0 8px 30px rgba(30, 58, 138, 0.25);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        /* === RESET ET BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === HEADER REDESIGNÉ === */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(30, 58, 138, 0.15);
+            padding: 0.3rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: -3px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--text-color);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Navigation améliorée */
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            background: var(--light-blue);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 10px rgba(30, 58, 138, 0.1);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav a.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Boutons auth améliorés */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        /* === HERO ANECDOTES AMÉLIORÉ === */
+        .anecdotes-hero {
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #FCD34D 100%);
+            color: var(--text-color);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .anecdotes-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .anecdotes-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .anecdotes-hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #1F2937, #374151, #4B5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-weight: 800;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .anecdotes-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        /* === BARRE DE RECHERCHE === */
+        .search-section {
+            background: var(--white);
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent-gold), #FBBF24);
+            color: var(--text-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 25px;
+            background: var(--white);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* === CONTENU PRINCIPAL === */
+        .anecdotes-content {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #FFFBEB 0%, var(--white) 100%);
+            min-height: 60vh;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .content-header h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .share-btn {
+            background: var(--accent-gold);
+            color: var(--text-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* === GRILLE D'ANECDOTES === */
+        .anecdotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .anecdote-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+        }
+
+        .anecdote-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .anecdote-card.popular::before {
+            content: '🔥 POPULAIRE';
+            position: absolute;
+            top: 15px;
+            right: -25px;
+            background: var(--danger);
+            color: var(--white);
+            padding: 0.3rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .anecdote-mood {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .anecdote-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .anecdote-content {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            font-style: italic;
+            text-align: justify;
+        }
+
+        .anecdote-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .anecdote-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .anecdote-stats {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            border-top: 1px solid var(--light-blue);
+            padding-top: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+        }
+
+        .stat:hover {
+            background: var(--light-blue);
+        }
+
+        .stat.liked {
+            color: var(--danger);
+        }
+
+        /* === STATISTIQUES === */
+        .anecdotes-stats {
+            background: var(--white);
+            padding: 3rem 0;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            animation: countUp 1.5s ease-out;
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .anecdotes-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .anecdotes-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .anecdotes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .anecdote-stats {
+                flex-wrap: wrap;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-buttons {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === ANIMATIONS SPÉCIFIQUES === */
+        @keyframes laugh {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .laugh-animation {
+            animation: laugh 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Redesigné -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">
+                    <h1>LYMA</h1>
+                    <span>Lycée Moderne d'Anyama</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="bibliotheque.html">Bibliothèque</a></li>
+                    <li><a href="anecdotes.html" class="active">Anecdotes</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="forum.html">Forum Carrière</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Connexion</button>
+                <button class="btn btn-register">Inscription</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Anecdotes Amélioré -->
+    <section class="anecdotes-hero">
+        <div class="container">
+            <div class="anecdotes-hero-content">
+                <h1>😂 Anecdotes LYMA</h1>
+                <p>Revivez les moments les plus drôles, gênants et mémorables du Lycée Moderne d'Anyama</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de Recherche -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Rechercher une anecdote, un professeur, une année...">
+                    <button class="search-btn">😂 Rechercher</button>
+                </div>
+                <div class="search-filters">
+                    <select class="filter-select">
+                        <option value="">Toutes les années</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les types</option>
+                        <option value="drôle">Drôle</option>
+                        <option value="genant">Gênant</option>
+                        <option value="touchant">Touchant</option>
+                        <option value="sport">Sport</option>
+                        <option value="cours">En cours</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Tous les professeurs</option>
+                        <option value="kone">M. Koné</option>
+                        <option value="traore">Mme Traoré</option>
+                        <option value="bamba">M. Bamba</option>
+                        <option value="koffi">Mme Koffi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <section class="anecdotes-content">
+        <div class="container">
+            <div class="content-header">
+                <h2>😂 Histoires partagées</h2>
+                <button class="share-btn" onclick="openShareModal()">
+                    <span>+</span> Partager une anecdote
+                </button>
+            </div>
+
+            <!-- Grille d'Anecdotes -->
+            <div class="anecdotes-grid" id="anecdotesGrid">
+                <!-- Les anecdotes seront générées par JavaScript -->
+            </div>
+
+            <!-- Statistiques -->
+            <div class="anecdotes-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalAnecdotes">0</span>
+                        <span class="stat-label">Anecdotes partagées</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalLaughs">0</span>
+                        <span class="stat-label">Éclats de rire</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activeAuthors">0</span>
+                        <span class="stat-label">Auteurs actifs</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="thisWeek">0</span>
+                        <span class="stat-label">Cette semaine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LYMA</h4>
+                    <p>Lycée Moderne d'Anyama<br>Réseau des anciens élèves<br>Depuis 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="bibliotheque.html">📚 Bibliothèque</a></li>
+                        <li><a href="anecdotes.html">😂 Anecdotes</a></li>
+                        <li><a href="evenements.html">📅 Événements</a></li>
+                        <li><a href="forum.html">💼 Forum Carrière</a></li>
+                        <li><a href="galerie.html">📸 Galerie</a></li>
+                        <li><a href="contact.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 contact@lyma-ci.org<br>📞 +225 XX XX XX XX<br>🏫 Lycée Moderne d'Anyama, Côte d'Ivoire</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LYMA - Lycée Moderne d'Anyama. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des anecdotes
+        const anecdotesData = [
+            {
+                id: 1,
+                title: "Le jour où le proviseur a dansé en cours",
+                content: "Je n'oublierai jamais ce jour de juin 2022. M. Koné, notre sévère proviseur, est entré en cours de maths pour une inspection. Soudain, la radio du voisin s'est allumée avec du coupé-décalé. Au lieu de la confisquer, M. Koné s'est mis à dansé pendant 30 secondes avant de reprendre son sérieux. La classe était en délire !",
+                mood: "😂",
+                author: "Aminata K.",
+                promo: "2022",
+                likes: 156,
+                laughs: 89,
+                shares: 23,
+                comments: 12,
+                date: "15 Nov 2024",
+                popular: true
+            },
+            {
+                id: 2,
+                title: "La blague de physique qui a mal tourné",
+                content: "En TP de physique, on devait mesurer la conductivité de l'eau. Mon pote Ibrahim a décidé de rajouter du sel 'pour voir'. Résultat : l'appareil de mesure a fumé, l'alarme incendie s'est déclenchée et on a évacué tout le bâtiment. M. Bamba ne nous a plus regardés pendant un mois !",
+                mood: "😅",
+                author: "Ibrahim D.",
+                promo: "2023",
+                likes: 98,
+                laughs: 67,
+                shares: 15,
+                comments: 8,
+                date: "12 Nov 2024",
+                popular: true
+            },
+            {
+                id: 3,
+                title: "Le match de foot légendaire",
+                content: "Finale du tournoi interclasses 2021 : Terminale C vs Terminale D. On était menés 2-0 à 5 minutes de la fin. Notre capitaine, blessé, entre sur le terrain et marque un triplé en 4 minutes ! La folie totale dans la cour. Ce jour-là, on était tous unis.",
+                mood: "🏀",
+                author: "Mohamed T.",
+                promo: "2021",
+                likes: 134,
+                laughs: 45,
+                shares: 34,
+                comments: 19,
+                date: "10 Nov 2024",
+                popular: false
+            },
+            {
+                id: 4,
+                title: "Quand le serpent est entré en cours",
+                content: "Un lundi matin en SVT, un petit serpent s'est glissé par la fenêtre. Au lieu de paniquer, Mme Traoré l'a attrapé délicatement et en a profité pour nous faire un cours improvisé sur les reptiles. Coolitude absolue !",
+                mood: "😮",
+                author: "Fatou S.",
+                promo: "2020",
+                likes: 112,
+                laughs: 78,
+                shares: 28,
+                comments: 14,
+                date: "8 Nov 2024",
+                popular: false
+            },
+            {
+                id: 5,
+                title: "La surprise d'anniversaire inoubliable",
+                content: "Pour les 18 ans de notre prof de français, toute la classe s'est organisée. Pendant qu'elle était au tableau, on a sorti le gâteau et on a chanté 'Joyeux anniversaire' en chœur. Elle a pleuré de joie. Ces petits moments rendent LYMA si spécial.",
+                mood: "🥲",
+                author: "Koffi J.",
+                promo: "2024",
+                likes: 167,
+                laughs: 23,
+                shares: 45,
+                comments: 22,
+                date: "5 Nov 2024",
+                popular: true
+            },
+            {
+                id: 6,
+                title: "La blague du tableau interactif",
+                content: "Un génie de l'informatique a réussi à hacker le tableau interactif de la salle de sciences. Pendant tout le cours de chimie, des memes de chat sont apparus en arrière-plan. M. Diarra n'a jamais compris pourquoi on riait autant !",
+                mood: "😂",
+                author: "Techie G.",
+                promo: "2023",
+                likes: 145,
+                laughs: 112,
+                shares: 31,
+                comments: 17,
+                date: "3 Nov 2024",
+                popular: false
+            }
+        ];
+
+        // Fonction pour générer les cartes d'anecdotes
+        function generateAnecdoteCards() {
+            const grid = document.getElementById('anecdotesGrid');
+            if (!grid) return;
+
+            grid.innerHTML = anecdotesData.map(anecdote => `
+                <div class="anecdote-card ${anecdote.popular ? 'popular' : ''}">
+                    <div class="anecdote-mood">${anecdote.mood}</div>
+                    <h3 class="anecdote-title">${anecdote.title}</h3>
+                    <p class="anecdote-content">"${anecdote.content}"</p>
+                    <div class="anecdote-meta">
+                        <div class="anecdote-author">
+                            <div class="author-avatar">${anecdote.author.split(' ').map(n => n[0]).join('')}</div>
+                            ${anecdote.author} • Promo ${anecdote.promo}
+                        </div>
+                        <span>${anecdote.date}</span>
+                    </div>
+                    <div class="anecdote-stats">
+                        <div class="stat" onclick="handleLike(${anecdote.id})">
+                            <span>👍</span> ${anecdote.likes}
+                        </div>
+                        <div class="stat laugh-animation" onclick="handleLaugh(${anecdote.id})">
+                            <span>😂</span> ${anecdote.laughs}
+                        </div>
+                        <div class="stat" onclick="handleShare(${anecdote.id})">
+                            <span>↗️</span> ${anecdote.shares}
+                        </div>
+                        <div class="stat">
+                            <span>💬</span> ${anecdote.comments}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gestion des interactions
+        function handleLike(anecdoteId) {
+            const anecdote = anecdotesData.find(a => a.id === anecdoteId);
+            if (anecdote) {
+                anecdote.likes++;
+                generateAnecdoteCards();
+            }
+        }
+
+        function handleLaugh(anecdoteId) {
+            const anecdote = anecdotesData.find(a => a.id === anecdoteId);
+            if (anecdote) {
+                anecdote.laughs++;
+                generateAnecdoteCards();
+            }
+        }
+
+        function handleShare(anecdoteId) {
+            const anecdote = anecdotesData.find(a => a.id === anecdoteId);
+            if (anecdote) {
+                anecdote.shares++;
+                alert(`Partager "${anecdote.title}"`);
+                generateAnecdoteCards();
+            }
+        }
+
+        // Animation des statistiques
+        function animateStats() {
+            const stats = [
+                { element: document.getElementById('totalAnecdotes'), target: 567 },
+                { element: document.getElementById('totalLaughs'), target: 2890 },
+                { element: document.getElementById('activeAuthors'), target: 156 },
+                { element: document.getElementById('thisWeek'), target: 23 }
+            ];
+
+            stats.forEach(stat => {
+                if (stat.element) {
+                    animateCounter(stat.element, stat.target);
+                }
+            });
+        }
+
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            generateAnecdoteCards();
+            setTimeout(animateStats, 500);
+            window.addEventListener('scroll', handleHeaderScroll);
+
+            console.log('😂 Anecdotes LYMA chargées avec succès !');
+        });
+    </script>
+</body>
+</html>
